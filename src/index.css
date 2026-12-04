@@ -170,6 +170,11 @@ input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px 
 .stats { display: grid; gap: 12px; margin-bottom: 12px; }
 .stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 18px; }
 .stat.hero .stat-value { font-size: 36px; }
+
+/* 体重 + BMI 一行两栏 */
+.stat-duo { display: flex; align-items: flex-start; gap: 18px; }
+.duo-cell { flex: 1; min-width: 0; }
+.duo-divider { width: 1px; align-self: stretch; background: var(--border); flex-shrink: 0; }
 .stat-value { font-size: 24px; font-weight: 700; }
 .stat-value small { font-size: 14px; color: var(--ink-muted); font-weight: 500; }
 .stat-label { display: block; font-size: 13px; color: var(--ink-secondary); margin-bottom: 2px; }

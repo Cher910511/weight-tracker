@@ -18,29 +18,33 @@ export default function Stats({ records, profile }) {
 
   return (
     <div className="stats">
-      <div className="stat hero">
-        <span className="stat-label">当前体重</span>
-        <span className="stat-value">
-          {formatWeight(current)}
-          <small> kg</small>
-        </span>
-        {change != null && (
-          <div>
-            <span className={'delta ' + (change > 0 ? 'up' : change < 0 ? 'down' : 'flat')}>
-              {change > 0 ? '▲' : change < 0 ? '▼' : '—'} {Math.abs(change).toFixed(1)} kg
-            </span>
-            <span className="muted"> · 较上次记录</span>
-          </div>
-        )}
-      </div>
-
-      <div className="stat">
-        <span className="stat-label">BMI</span>
-        <span className="stat-value">{bmi != null ? bmi.toFixed(1) : '—'}</span>
-        <div>
-          <span className="badge" style={{ color: bmiClass.color, borderColor: bmiClass.color }}>
-            {bmiClass.label}
+      <div className="stat hero stat-duo">
+        <div className="duo-cell">
+          <span className="stat-label">当前体重</span>
+          <span className="stat-value">
+            {formatWeight(current)}
+            <small> kg</small>
           </span>
+          {change != null && (
+            <div>
+              <span className={'delta ' + (change > 0 ? 'up' : change < 0 ? 'down' : 'flat')}>
+                {change > 0 ? '▲' : change < 0 ? '▼' : '—'} {Math.abs(change).toFixed(1)} kg
+              </span>
+              <span className="muted"> · 较上次</span>
+            </div>
+          )}
+        </div>
+
+        <div className="duo-divider" />
+
+        <div className="duo-cell">
+          <span className="stat-label">BMI</span>
+          <span className="stat-value">{bmi != null ? bmi.toFixed(1) : '—'}</span>
+          <div>
+            <span className="badge" style={{ color: bmiClass.color, borderColor: bmiClass.color }}>
+              {bmiClass.label}
+            </span>
+          </div>
         </div>
       </div>
 

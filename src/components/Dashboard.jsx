@@ -4,6 +4,7 @@ import Stats from './Stats.jsx'
 import WeightChart from './WeightChart.jsx'
 import RecordForm from './RecordForm.jsx'
 import RecordsList from './RecordsList.jsx'
+import ThemeSwitcher from './ThemeSwitcher.jsx'
 
 export default function Dashboard({ session, profile, onProfileChange }) {
   const [records, setRecords] = useState([])
@@ -36,9 +37,12 @@ export default function Dashboard({ session, profile, onProfileChange }) {
           <h1>⚖️ 体重记录</h1>
           <p className="muted">你好，{profile.nickname || '朋友'}</p>
         </div>
-        <button className="btn ghost" onClick={handleLogout}>
-          退出
-        </button>
+        <div className="topbar-actions">
+          <ThemeSwitcher />
+          <button className="btn ghost" onClick={handleLogout}>
+            退出
+          </button>
+        </div>
       </header>
 
       {error && <p className="msg error">{error}</p>}

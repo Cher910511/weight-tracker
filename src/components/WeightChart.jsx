@@ -49,6 +49,14 @@ export default function WeightChart({ records, targetWeight }) {
           <Tooltip
             formatter={(value) => [`${Number(value).toFixed(1)} kg`, '体重']}
             labelFormatter={(label) => `日期 ${label}`}
+            contentStyle={{
+              background: 'var(--surface)',
+              border: '1px solid var(--border)',
+              borderRadius: 8,
+              color: 'var(--ink)',
+            }}
+            labelStyle={{ color: 'var(--ink-secondary)' }}
+            itemStyle={{ color: 'var(--ink)' }}
           />
           {targetWeight && (
             <ReferenceLine
@@ -61,9 +69,9 @@ export default function WeightChart({ records, targetWeight }) {
           <Line
             type="monotone"
             dataKey="weight"
-            stroke="#2563eb"
+            stroke="var(--accent)"
             strokeWidth={2}
-            dot={{ r: 3, fill: '#2563eb', strokeWidth: 0 }}
+            dot={{ r: 3, fill: 'var(--accent)', strokeWidth: 0 }}
             activeDot={{ r: 5 }}
           />
         </LineChart>

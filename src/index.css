@@ -1,4 +1,5 @@
-:root {
+:root,
+[data-theme='white'] {
   --bg: #f4f5f7;
   --surface: #ffffff;
   --ink: #1c2028;
@@ -6,13 +7,87 @@
   --ink-muted: #8a94a6;
   --border: #e7eaf0;
   --accent: #2563eb;
+  --accent-strong: #1d4ed8;
+  --accent-ink: #fff;
   --accent-soft: #eef3ff;
+  --input-bg: #ffffff;
+  --error-bg: #fef2f2;
+  --notice-bg: #f0fdf4;
   --green: #16a34a;
   --amber: #f59e0b;
   --red: #ef4444;
   --blue: #0ea5e9;
   --radius: 14px;
   --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.06);
+}
+
+/* 简约黑 */
+[data-theme='black'] {
+  --bg: #0a0a0a;
+  --surface: #171717;
+  --ink: #ededed;
+  --ink-secondary: #a3a3a3;
+  --ink-muted: #6f6f6f;
+  --border: #2b2b2b;
+  --accent: #f5f5f5;
+  --accent-strong: #ffffff;
+  --accent-ink: #0a0a0a;
+  --accent-soft: rgba(255, 255, 255, 0.1);
+  --input-bg: #121212;
+  --error-bg: rgba(239, 68, 68, 0.14);
+  --notice-bg: rgba(22, 163, 74, 0.14);
+  --green: #4ade80;
+  --amber: #fbbf24;
+  --red: #f87171;
+  --blue: #38bdf8;
+  --radius: 10px;
+  --shadow: none;
+}
+
+/* 粉色古早千禧像素风 */
+[data-theme='pixel'] {
+  --bg: #ffd3e8;
+  --surface: #fff5fa;
+  --ink: #5c1140;
+  --ink-secondary: #94427a;
+  --ink-muted: #c078ab;
+  --border: #5c1140;
+  --accent: #ff2f92;
+  --accent-strong: #e01678;
+  --accent-ink: #fff;
+  --accent-soft: #ffd6ea;
+  --input-bg: #fffdfd;
+  --error-bg: #ffe3ec;
+  --notice-bg: #dcffef;
+  --green: #00a86b;
+  --amber: #e88a00;
+  --red: #e0245e;
+  --blue: #7c4dff;
+  --radius: 0px;
+  --shadow: 4px 4px 0 rgba(92, 17, 64, 0.3);
+}
+
+/* 科技风 */
+[data-theme='tech'] {
+  --bg: #070b16;
+  --surface: #0e1626;
+  --ink: #d8e6ff;
+  --ink-secondary: #8ba0c6;
+  --ink-muted: #5d7196;
+  --border: #1d2b47;
+  --accent: #00e5ff;
+  --accent-strong: #5cf0ff;
+  --accent-ink: #04121a;
+  --accent-soft: rgba(0, 229, 255, 0.12);
+  --input-bg: #0a1120;
+  --error-bg: rgba(255, 77, 109, 0.14);
+  --notice-bg: rgba(0, 255, 163, 0.12);
+  --green: #00ffa3;
+  --amber: #ffb020;
+  --red: #ff4d6d;
+  --blue: #4d7cff;
+  --radius: 6px;
+  --shadow: 0 0 0 1px rgba(0, 229, 255, 0.08), 0 0 20px rgba(0, 229, 255, 0.07);
 }
 
 * { box-sizing: border-box; }
@@ -40,7 +115,7 @@ input {
   border-radius: 10px;
   font-size: 15px;
   color: var(--ink);
-  background: #fff;
+  background: var(--input-bg);
 }
 input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 
@@ -64,7 +139,7 @@ input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px 
 
 .tabs { display: flex; gap: 8px; margin-bottom: 8px; background: var(--bg); border-radius: 10px; padding: 4px; }
 .tab { flex: 1; padding: 8px; border: none; background: transparent; border-radius: 8px; font-size: 14px; color: var(--ink-secondary); cursor: pointer; }
-.tab.active { background: #fff; color: var(--ink); font-weight: 600; box-shadow: var(--shadow); }
+.tab.active { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: var(--shadow); }
 
 .btn {
   width: 100%;
@@ -77,14 +152,14 @@ input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px 
   margin-top: 16px;
 }
 .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-.btn.primary { background: var(--accent); color: #fff; }
-.btn.primary:hover { background: #1d4ed8; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.primary:hover { background: var(--accent-strong); }
 .btn.ghost { background: transparent; color: var(--ink-secondary); border: 1px solid var(--border); }
 .btn.danger-ghost { background: transparent; color: var(--red); border: 1px solid var(--border); }
 
 .msg { font-size: 13px; margin-top: 12px; padding: 10px 12px; border-radius: 10px; }
-.msg.error { background: #fef2f2; color: var(--red); }
-.msg.notice { background: #f0fdf4; color: var(--green); }
+.msg.error { background: var(--error-bg); color: var(--red); }
+.msg.notice { background: var(--notice-bg); color: var(--green); }
 
 /* 布局 */
 .app { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; }
@@ -133,6 +208,56 @@ input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px 
 .records .note { color: var(--ink-muted); font-size: 13px; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .icon-btn { border: none; background: transparent; color: var(--ink-muted); font-size: 20px; cursor: pointer; padding: 0 6px; line-height: 1; }
 .icon-btn:hover { color: var(--red); }
+
+/* 主题切换器 */
+.topbar-actions { display: flex; align-items: center; gap: 10px; }
+.theme-switcher { display: flex; gap: 8px; align-items: center; }
+.theme-dot {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  background: var(--swatch);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.theme-dot:hover { transform: scale(1.15); }
+.theme-dot.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+
+/* 像素风装饰：硬边框 + 棋盘格背景 + 方形控件 */
+[data-theme='pixel'] body {
+  font-family: ui-monospace, "SF Mono", Menlo, "PingFang SC", "Microsoft YaHei", monospace;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background-image: conic-gradient(#ffcade 25%, transparent 0 50%, #ffcade 0 75%, transparent 0);
+  background-size: 24px 24px;
+}
+[data-theme='pixel'] .card,
+[data-theme='pixel'] .stat,
+[data-theme='pixel'] .mini,
+[data-theme='pixel'] input,
+[data-theme='pixel'] .btn,
+[data-theme='pixel'] .theme-dot,
+[data-theme='pixel'] .tab,
+[data-theme='pixel'] .badge {
+  border-width: 2px;
+  border-radius: 0;
+}
+[data-theme='pixel'] .btn:hover { transform: translate(-1px, -1px); }
+[data-theme='pixel'] .msg { border: 2px solid; border-radius: 0; }
+
+/* 科技风装饰：网格背景 */
+[data-theme='tech'] body {
+  background-image:
+    linear-gradient(rgba(0, 229, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+[data-theme='tech'] .card,
+[data-theme='tech'] .stat,
+[data-theme='tech'] .mini { border-color: var(--border); }
+[data-theme='tech'] input:focus { box-shadow: 0 0 0 3px var(--accent-soft), 0 0 12px rgba(0, 229, 255, 0.25); }
 
 @media (max-width: 480px) {
   .stat-grid { grid-template-columns: repeat(2, 1fr); }

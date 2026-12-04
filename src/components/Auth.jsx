@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { supabase } from '../lib/supabase.js'
+import ThemeSwitcher from './ThemeSwitcher.jsx'
 
 // 用户名 → 内部虚拟邮箱。Supabase 只认邮箱，我们用虚拟邮箱做登录标识（用户看不到、也无需关心）。
 function usernameToEmail(username) {
@@ -121,6 +122,10 @@ export default function Auth() {
             {busy ? '请稍候…' : mode === 'login' ? '登录' : '注册并开始'}
           </button>
         </form>
+
+        <div className="center" style={{ marginTop: 16 }}>
+          <ThemeSwitcher />
+        </div>
       </div>
     </div>
   )

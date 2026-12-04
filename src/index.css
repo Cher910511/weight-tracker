@@ -175,6 +175,11 @@ input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px 
 .stat-duo { display: flex; align-items: flex-start; gap: 18px; }
 .duo-cell { flex: 1; min-width: 0; }
 .duo-divider { width: 1px; align-self: stretch; background: var(--border); flex-shrink: 0; }
+
+/* BMI 标题和分类标签同行 */
+.stat-label-row { display: flex; align-items: center; gap: 8px; }
+.stat-label-row .stat-label { margin: 0; }
+.stat-label-row .badge { margin-top: 0; white-space: nowrap; }
 .stat-value { font-size: 24px; font-weight: 700; }
 .stat-value small { font-size: 14px; color: var(--ink-muted); font-weight: 500; }
 .stat-label { display: block; font-size: 13px; color: var(--ink-secondary); margin-bottom: 2px; }

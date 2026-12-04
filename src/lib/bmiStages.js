@@ -1,4 +1,10 @@
 // BMI 阶段（6 段）：所有角色共用同一套区间和吐槽文案，只换图片和称号
+import dragonStage1 from '../assets/dragon/stage-1.jpg'
+import dragonStage2 from '../assets/dragon/stage-2.jpg'
+import dragonStage3 from '../assets/dragon/stage-3.jpg'
+import dragonStage4 from '../assets/dragon/stage-4.jpg'
+import dragonStage5 from '../assets/dragon/stage-5.jpg'
+import dragonStage6 from '../assets/dragon/stage-6.jpg'
 export const STAGES = [
   { min: 0, max: 18.5, caption: '风一吹就跑，快多吃两口！' },
   { min: 18.5, max: 24, caption: '标准身材，继续保持！' },
@@ -12,12 +18,17 @@ export const STAGES = [
 export const BMI_MIN = 14
 export const BMI_MAX = 45
 
-// 各角色每阶段的称号
+// 各角色每阶段的称号（奶龙排第一，作为默认角色）
 export const CHARACTERS = [
-  { id: 'egg', name: '蛋蛋族', emoji: '🥚', names: ['瘦蛋', '匀称蛋', '微胖蛋', '胖蛋', '球蛋', '传说球神'] },
   { id: 'dragon', name: '奶龙族', emoji: '🐲', names: ['瘦龙', '标准龙', '微胖龙', '胖龙', '球龙', '传说球龙'] },
+  { id: 'egg', name: '蛋蛋族', emoji: '🥚', names: ['瘦蛋', '匀称蛋', '微胖蛋', '胖蛋', '球蛋', '传说球神'] },
   { id: 'rabbit', name: '兔兔族', emoji: '🐰', names: ['瘦兔', '标准兔', '微胖兔', '胖兔', '球兔', '传说球兔'] },
 ]
+
+// AI 生成图就位的角色（奶龙族）。其他角色还是占位图，图好了照同样方式加进来
+const REAL_IMAGES = {
+  dragon: [dragonStage1, dragonStage2, dragonStage3, dragonStage4, dragonStage5, dragonStage6],
+}
 
 export function stageIndex(bmi) {
   if (bmi == null) return -1
@@ -88,7 +99,7 @@ function placeholderSvg(kind, stage) {
   )}`
 }
 
-// 每个角色的图。以后换成 AI 真图：把这里的数组换成 import 的 png 即可
+// 每个角色的图：有真图用真图，没有就用占位图
 CHARACTERS.forEach((char) => {
-  char.images = STAGES.map((_, i) => placeholderSvg(char.id, i + 1))
+  char.images = REAL_IMAGES[char.id] || STAGES.map((_, i) => placeholderSvg(char.id, i + 1))
 })

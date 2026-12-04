@@ -38,13 +38,13 @@ export default function Stats({ records, profile }) {
         <div className="duo-divider" />
 
         <div className="duo-cell">
-          <span className="stat-label">BMI</span>
-          <span className="stat-value">{bmi != null ? bmi.toFixed(1) : '—'}</span>
-          <div>
+          <div className="stat-label-row">
+            <span className="stat-label">BMI</span>
             <span className="badge" style={{ color: bmiClass.color, borderColor: bmiClass.color }}>
               {bmiClass.label}
             </span>
           </div>
+          <span className="stat-value">{bmi != null ? bmi.toFixed(1) : '—'}</span>
         </div>
       </div>
 

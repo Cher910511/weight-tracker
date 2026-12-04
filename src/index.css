@@ -299,8 +299,9 @@ input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px 
 }
 .bmi-thumb img { width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 10px; display: block; }
 .bmi-thumb:hover { transform: scale(1.1); }
-.bmi-thumb.selected { transform: scale(1.25); z-index: 1; }
-.bmi-thumb.is-me img { outline: 3px solid var(--accent); outline-offset: 1px; }
+/* 当前所在阶段的节点常驻放大，其他保持小图 */
+.bmi-thumb.is-me { transform: scale(1.35); z-index: 1; }
+.bmi-thumb.selected { transform: scale(1.35); z-index: 1; }
 
 /* BMI 条 + 指针 */
 .bmi-bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; }

@@ -259,6 +259,110 @@ input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px 
 [data-theme='tech'] .mini { border-color: var(--border); }
 [data-theme='tech'] input:focus { box-shadow: 0 0 0 3px var(--accent-soft), 0 0 12px rgba(0, 229, 255, 0.25); }
 
+/* 体型鉴定器 */
+.char-tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+.char-tab {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  background: transparent;
+  border-radius: 999px;
+  font-size: 14px;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+.char-tab.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+
+.bmi-stage-view { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+.bmi-stage-view img {
+  width: clamp(120px, 32vw, 176px);
+  aspect-ratio: 1;
+  object-fit: contain;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  flex-shrink: 0;
+}
+.bmi-stage-info { min-width: 0; }
+.bmi-stage-name { margin: 0 0 6px; font-size: 20px; }
+.bmi-stage-info p { font-size: 14px; color: var(--ink-secondary); }
+.bmi-stage-info b { color: var(--accent); }
+.bmi-caption { margin-top: 6px; font-weight: 600; color: var(--ink); }
+.back-to-me { margin-top: 10px; padding: 6px 14px; font-size: 13px; width: auto; }
+
+/* 缩略图：8 列等宽网格 */
+.bmi-thumbs {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.bmi-thumb {
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  padding: 2px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+.bmi-thumb img { width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 8px; }
+.bmi-thumb span {
+  font-size: 10px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bmi-thumb.selected { border-color: var(--accent); background: var(--accent-soft); }
+.bmi-thumb.selected span { color: var(--accent); font-weight: 600; }
+.bmi-thumb.is-me span { color: var(--ink); font-weight: 700; text-decoration: underline; }
+
+/* BMI 条 + 指针 */
+.bmi-bar-wrap { position: relative; padding-top: 14px; }
+.bmi-bar { display: flex; height: 12px; border-radius: 999px; overflow: hidden; }
+.bmi-bar > div { flex: 1; }
+.bmi-pointer {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: left 0.4s ease;
+  white-space: nowrap;
+  z-index: 1;
+}
+.bmi-pointer-arrow { color: var(--ink); font-size: 12px; line-height: 1; }
+.bmi-pointer-label {
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--ink);
+  color: var(--surface);
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 2px;
+}
+
+/* 刻度 */
+.bmi-ticks { position: relative; height: 16px; margin-top: 4px; }
+.bmi-ticks span {
+  position: absolute;
+  transform: translateX(-50%);
+  font-size: 10px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 480px) {
+  .bmi-stage-view { flex-direction: column; text-align: center; gap: 10px; }
+  .bmi-thumb span { display: none; } /* 手机上缩略图不放称号，靠点击大图看 */
+  .bmi-ticks span:nth-child(even) { display: none; } /* 手机上隔一个显示刻度，避免挤 */
+}
+
 @media (max-width: 480px) {
   .stat-grid { grid-template-columns: repeat(2, 1fr); }
 }

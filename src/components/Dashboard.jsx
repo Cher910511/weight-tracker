@@ -5,6 +5,8 @@ import WeightChart from './WeightChart.jsx'
 import RecordForm from './RecordForm.jsx'
 import RecordsList from './RecordsList.jsx'
 import ThemeSwitcher from './ThemeSwitcher.jsx'
+import BmiScale from './BmiScale.jsx'
+import { calcBMI } from '../lib/bmi.js'
 
 export default function Dashboard({ session, profile, onProfileChange }) {
   const [records, setRecords] = useState([])
@@ -21,6 +23,10 @@ export default function Dashboard({ session, profile, onProfileChange }) {
     else setRecords(data || [])
     setLoading(false)
   }, [session.user.id])
+
+  // 当前体重 → BMI（给体型鉴定器用）
+  const latestWeight = records.length ? Number(records[records.length - 1].weight_kg) : null
+  const bmi = calcBMI(latestWeight, profile.height_cm)
 
   useEffect(() => {
     loadRecords()
@@ -48,6 +54,8 @@ export default function Dashboard({ session, profile, onProfileChange }) {
       {error && <p className="msg error">{error}</p>}
 
       <Stats records={records} profile={profile} />
+
+      <BmiScale bmi={bmi} />
 
       <section className="card">
         <h2>体重趋势</h2>

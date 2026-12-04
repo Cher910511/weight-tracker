@@ -3,9 +3,7 @@ import { useEffect, useState } from 'react'
 // 可选主题。swatch 是切换按钮上的小色块颜色
 const THEMES = [
   { id: 'white', name: '简约白', swatch: '#f4f5f7' },
-  { id: 'black', name: '简约黑', swatch: '#171717' },
   { id: 'pixel', name: '千禧像素粉', swatch: '#ff2f92' },
-  { id: 'tech', name: '科技风', swatch: '#00e5ff' },
 ]
 
 export default function ThemeSwitcher() {

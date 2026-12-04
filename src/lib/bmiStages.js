@@ -5,6 +5,12 @@ import dragonStage3 from '../assets/dragon/stage-3.jpg'
 import dragonStage4 from '../assets/dragon/stage-4.jpg'
 import dragonStage5 from '../assets/dragon/stage-5.jpg'
 import dragonStage6 from '../assets/dragon/stage-6.jpg'
+import eggStage1 from '../assets/egg/stage-1.jpg'
+import eggStage2 from '../assets/egg/stage-2.jpg'
+import eggStage3 from '../assets/egg/stage-3.jpg'
+import eggStage4 from '../assets/egg/stage-4.jpg'
+import eggStage5 from '../assets/egg/stage-5.jpg'
+import eggStage6 from '../assets/egg/stage-6.jpg'
 export const STAGES = [
   { min: 0, max: 18.5, caption: '风一吹就跑，快多吃两口！' },
   { min: 18.5, max: 24, caption: '标准身材，继续保持！' },
@@ -25,9 +31,10 @@ export const CHARACTERS = [
   { id: 'rabbit', name: '兔兔族', emoji: '🐰', names: ['瘦兔', '标准兔', '微胖兔', '胖兔', '球兔', '传说球兔'] },
 ]
 
-// AI 生成图就位的角色（奶龙族）。其他角色还是占位图，图好了照同样方式加进来
+// AI 生成图就位的角色。其他角色还是占位图，图好了照同样方式加进来
 const REAL_IMAGES = {
   dragon: [dragonStage1, dragonStage2, dragonStage3, dragonStage4, dragonStage5, dragonStage6],
+  egg: [eggStage1, eggStage2, eggStage3, eggStage4, eggStage5, eggStage6],
 }
 
 export function stageIndex(bmi) {

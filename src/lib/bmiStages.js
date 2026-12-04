@@ -28,7 +28,6 @@ export const BMI_MAX = 45
 export const CHARACTERS = [
   { id: 'dragon', name: '奶龙族', emoji: '🐲', names: ['瘦龙', '标准龙', '微胖龙', '胖龙', '球龙', '传说球龙'] },
   { id: 'egg', name: '蛋蛋族', emoji: '🥚', names: ['瘦蛋', '匀称蛋', '微胖蛋', '胖蛋', '球蛋', '传说球神'] },
-  { id: 'rabbit', name: '兔兔族', emoji: '🐰', names: ['瘦兔', '标准兔', '微胖兔', '胖兔', '球兔', '传说球兔'] },
 ]
 
 // AI 生成图就位的角色。其他角色还是占位图，图好了照同样方式加进来
@@ -62,7 +61,6 @@ export function bmiPercent(bmi) {
 const CHAR_COLORS = {
   egg: { body: '#fffdf2', line: '#5c1140', cheek: '#ffb7cf' },
   dragon: { body: '#8fe08c', line: '#1c5c26', cheek: '#ffd2d2' },
-  rabbit: { body: '#fdeaf3', line: '#8a3a5c', cheek: '#ff9ec0' },
 }
 
 function placeholderSvg(kind, stage) {
@@ -74,11 +72,9 @@ function placeholderSvg(kind, stage) {
   const eyeY = (Number(cy) - 6).toFixed(1)
   const eyeDX = Math.min(Number(rx) * 0.45, 16).toFixed(1)
 
-  // 耳朵 / 角
+  // 角
   let extra = ''
-  if (kind === 'rabbit') {
-    extra = `<ellipse cx="${52 - Number(eyeDX)}" cy="${Number(cy) - Number(ry) + 4}" rx="7" ry="20" fill="${c.body}" stroke="${c.line}" stroke-width="3" transform="rotate(-8 ${52 - Number(eyeDX)} ${Number(cy) - Number(ry) + 4})"/><ellipse cx="${68 + Number(eyeDX)}" cy="${Number(cy) - Number(ry) + 4}" rx="7" ry="20" fill="${c.body}" stroke="${c.line}" stroke-width="3" transform="rotate(8 ${68 + Number(eyeDX)} ${Number(cy) - Number(ry) + 4})"/>`
-  } else if (kind === 'dragon') {
+  if (kind === 'dragon') {
     extra = `<path d="M ${58 - Number(eyeDX)} ${Number(cy) - Number(ry) + 6} l 5 -14 l 5 14" fill="#ffe066" stroke="${c.line}" stroke-width="3"/><path d="M ${62 + Number(eyeDX)} ${Number(cy) - Number(ry) + 6} l 5 -14 l 5 14" fill="#ffe066" stroke="${c.line}" stroke-width="3"/>`
   }
 

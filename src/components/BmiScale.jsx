@@ -6,7 +6,10 @@ const ZONE_COLORS = ['#38bdf8', '#16a34a', '#facc15', '#f59e0b', '#fb7185', '#b9
 
 export default function BmiScale({ bmi }) {
   const cur = stageIndex(bmi) // 用户当前阶段，-1 = 还没有 BMI
-  const [charId, setCharId] = useState(() => localStorage.getItem('bmi-char') || 'dragon')
+  const [charId, setCharId] = useState(() => {
+    const saved = localStorage.getItem('bmi-char')
+    return CHARACTERS.some((c) => c.id === saved) ? saved : CHARACTERS[0].id
+  })
   const [viewing, setViewing] = useState(-1) // 正在看的阶段，-1 = 看自己
 
   const char = CHARACTERS.find((c) => c.id === charId)

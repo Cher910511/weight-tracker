@@ -53,9 +53,9 @@ export default function Dashboard({ session, profile, onProfileChange }) {
 
       {error && <p className="msg error">{error}</p>}
 
-      <Stats records={records} profile={profile} />
-
       <BmiScale bmi={bmi} />
+
+      <Stats records={records} profile={profile} />
 
       <section className="card">
         <h2>体重趋势</h2>

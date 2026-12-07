@@ -47,7 +47,7 @@ export default function WeightChart({ records, targetWeight }) {
             tickFormatter={(v) => v.toFixed(1)}
           />
           <Tooltip
-            formatter={(value) => [`${Number(value).toFixed(1)} kg`, '体重']}
+            formatter={(value) => [`${Number(value).toFixed(2)} kg`, '体重']}
             labelFormatter={(label) => `日期 ${label}`}
             contentStyle={{
               background: 'var(--surface)',

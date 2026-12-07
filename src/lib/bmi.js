@@ -16,5 +16,5 @@ export function classifyBMI(bmi) {
 
 export function formatWeight(kg) {
   if (kg == null) return '—'
-  return Number(kg).toFixed(1)
+  return Number(kg).toFixed(2)
 }

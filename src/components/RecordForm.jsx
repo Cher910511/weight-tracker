@@ -43,12 +43,12 @@ export default function RecordForm({ userId, onChanged }) {
           <label>体重 (kg)</label>
           <input
             type="number"
-            step="0.1"
+            step="0.01"
             min="20"
             max="300"
             value={weight}
             onChange={(e) => setWeight(e.target.value)}
-            placeholder="60.5"
+            placeholder="60.55"
             required
           />
         </div>

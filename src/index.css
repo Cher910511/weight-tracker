@@ -1,8 +1,8 @@
 :root,
 [data-theme='white'] {
-  /* Soft UI 柔和极简风：暖灰背景 + 炭黑文字 + 暖橙点缀 */
-  --bg: #f7f6f2;
-  --bg-soft: #f1efe9;
+  /* Soft UI 柔和极简风：纯白背景 + 炭黑文字 + 暖橙点缀 */
+  --bg: #ffffff;
+  --bg-soft: #f5f4f1;
   --surface: #ffffff;
   --ink: #1a1a1a;
   --ink-secondary: #6e6e73;
